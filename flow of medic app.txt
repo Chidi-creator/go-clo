@@ -1,0 +1,87 @@
+
+auth
+mongo
+routes
+handlers
+usecase
+service*
+models
+config*
+.env
+
+
+
+models
+user|customer
+doctorProfile
+appointments
+hospitals
+payments*
+
+
+routes- routing service
+user|customer
+doctorProfile
+appointments
+hospitals
+payments*
+
+usecase
+user|customer
+doctorProfile
+appointments
+payments*
+
+handlers
+user|customer
+doctorProfile
+appointments
+hospitals
+payments*
+
+
+
+mongo
+index-contains the init function
+helpers-contain mongoDB helper functions
+
+service
+auth
+any service i might end up needing- caching|sockets
+
+config
+initializers for service- bringing them to my app
+
+go-medic-server/
+│── cmd/                  # entry points
+│   └── main.go           # starts the server (imports routes, config, etc.)
+│
+│── config/               # app-wide configuration
+│   └── config.go         # loads .env, DB URI, port, JWT secrets, etc.
+│
+│── internal/
+│   ├── auth/             # JWT utils, middleware, password hashing
+│   ├── mongo/            # Mongo client init, connection, health check
+│   ├── routes/           # route registration (maps handlers to paths)
+│   ├── handlers/         # HTTP handlers (controller layer)
+│   ├── usecases/         # business logic (auth usecase, user usecase…)
+│   ├── services/         # external services (email, payment, 3rd-party APIs)
+│   ├── models/           # domain structs, request/response DTOs, Mongo schemas
+│   ├── managers/         # cross-cutting utilities
+│   │   ├── error_manager.go      # error definitions + wrapping
+│   │   ├── response_manager.go   # consistent API responses
+│   │   └── logger_manager.go     # centralized logging
+│   └── utils/            # misc helpers (validation, constants, time utils)
+│
+│── .env                  # environment variables
+│── go.mod
+│── go.sum
+│── README.md
+
+
+Authentication
+Using JWT --- main authentication service
+When user logs in token is created for user and stored 
+Every request made to the server should havd an Authorisation header 
+contenents of the the header should have Bearer Then the token
+Use thatfrom every request to authenticate access to resources on the server
